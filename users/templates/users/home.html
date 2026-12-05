@@ -1,0 +1,215 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Social Media Platform</title>
+
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
+          rel="stylesheet">
+
+    <style>
+        body {
+            background-color: #f0f2f5;
+            font-family: Arial, sans-serif;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 30px auto;
+        }
+
+        .card {
+            border: none;
+            border-radius: 12px;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+        }
+
+        textarea {
+            width: 100%;
+            min-height: 100px;
+            padding: 12px;
+            border: 1px solid #ced4da;
+            border-radius: 8px;
+            resize: vertical;
+        }
+
+        input[type="file"] {
+            max-width: 100%;
+        }
+
+        .img-fluid {
+            max-width: 100%;
+            max-height: 450px;
+            object-fit: contain;
+            display: block;
+            margin-top: 15px;
+        }
+
+        .post-card {
+            background-color: white;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <div class="row">
+
+        <div class="col-md-8">
+
+            <!-- Create Post Section -->
+            <div class="card p-4 mb-4">
+
+                <h5>What's on your mind?</h5>
+
+                <form method="POST"
+                      action="{% url 'create_post' %}"
+                      enctype="multipart/form-data">
+
+                    {% csrf_token %}
+
+                    {{ form.content }}
+
+                    <div class="mt-3">
+                        {{ form.image }}
+                    </div>
+
+                    <button type="submit"
+                            class="btn btn-primary mt-3 w-100">
+                        Create Post
+                    </button>
+
+                </form>
+
+            </div>
+
+            <!-- News Feed Section -->
+            <h4 class="mb-3">News Feed</h4>
+
+            {% for post in posts %}
+
+                <div class="card post-card p-4 mb-3">
+
+                    <h5>{{ post.author.username }}</h5>
+
+                    <small class="text-muted">
+                        {{ post.created_at|date:"d M Y, h:i A" }}
+                    </small>
+
+                    <p class="mt-3">{{ post.content }}</p>
+
+                    <!-- Post Image -->
+                    {% if post.image %}
+                        <img src="{{ post.image.url }}"
+                             class="img-fluid rounded"
+                             alt="Post image">
+                    {% endif %}
+
+                    <!-- Like / Unlike Button -->
+                    <form method="POST"
+                          action="{% url 'like_post' post.id %}"
+                          class="mt-3">
+
+                        {% csrf_token %}
+
+                        {% if request.user in post.likes.all %}
+
+                            <button type="submit"
+                                    class="btn btn-outline-primary btn-sm">
+                                Unlike
+                            </button>
+
+                        {% else %}
+
+                            <button type="submit"
+                                    class="btn btn-primary btn-sm">
+                                Like
+                            </button>
+
+                        {% endif %}
+
+                        <span class="ms-2">
+                            {{ post.like_count }} Likes
+                        </span>
+
+                    </form>
+
+
+<!-- Comments Section -->
+<div class="mt-4">
+
+    <h6>Comments</h6>
+
+    {% for comment in post.comments.all %}
+
+        <div class="border rounded p-2 mb-2">
+
+            <strong>{{ comment.author.username }}</strong>
+
+            <small class="text-muted">
+                {{ comment.created_at|date:"d M Y, h:i A" }}
+            </small>
+
+            <p class="mb-0 mt-1">
+                {{ comment.content }}
+            </p>
+
+        </div>
+
+    {% empty %}
+
+        <p class="text-muted">No comments yet.</p>
+
+    {% endfor %}
+
+    <!-- Add Comment Form -->
+    <form method="POST"
+          action="{% url 'add_comment' post.id %}"
+          class="mt-3">
+
+        {% csrf_token %}
+
+        <textarea name="content"
+                  class="form-control"
+                  rows="2"
+                  placeholder="Write a comment..."
+                  required></textarea>
+
+        <button type="submit"
+                class="btn btn-success btn-sm mt-2">
+            Add Comment
+        </button>
+
+    </form>
+
+</div>
+
+
+                </div>
+
+            {% empty %}
+
+                <div class="card p-4">
+                    No posts available yet. Be the first to post!
+                </div>
+
+            {% endfor %}
+
+        </div>
+
+    </div>
+
+</div>
+
+<!-- Bootstrap JavaScript -->
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+</body>
+</html>
