@@ -1,214 +1,1479 @@
 
 <!DOCTYPE html>
 <html lang="en">
-
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BloomSpace | Home</title>
 
-    <title>Social Media Platform</title>
-
-    <!-- Bootstrap CSS -->
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
-          rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
 
     <style>
+        :root {
+            --black: #0d0d0f;
+            --dark: #171315;
+            --card: #1d181b;
+            --burgundy: #702238;
+            --burgundy-light: #96334f;
+            --white: #f5eeee;
+            --muted: #b9a7aa;
+            --border: #38272e;
+            --input: #211a1e;
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
         body {
-            background-color: #f0f2f5;
-            font-family: Arial, sans-serif;
+            background: var(--black);
+            color: var(--white);
+            font-family: 'Poppins', sans-serif;
+            min-height: 100vh;
         }
 
-        .container {
-            max-width: 1200px;
-            margin: 30px auto;
+        /* Navigation */
+
+        .navbar {
+            background: var(--dark);
+            border-bottom: 1px solid var(--border);
+            padding: 14px 0;
         }
 
-        .card {
-            border: none;
-            border-radius: 12px;
-            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+        .brand {
+            color: var(--white);
+            font-size: 25px;
+            font-weight: 700;
+            text-decoration: none;
+            white-space: nowrap;
+        }
+
+        .brand span {
+            color: #c05a78;
+        }
+
+        .brand:hover {
+            color: var(--white);
+        }
+
+        .navbar-toggler {
+            border: 1px solid var(--burgundy-light);
+            padding: 7px 10px;
+        }
+
+        .navbar-toggler:focus {
+            box-shadow: 0 0 0 2px rgba(150, 51, 79, 0.3);
+        }
+
+        .navbar-toggler-icon {
+            filter: invert(1);
+        }
+
+        .nav-link {
+            color: var(--muted) !important;
+            font-size: 13px;
+            font-weight: 500;
+            padding: 9px 12px !important;
+            border-radius: 7px;
+            transition: 0.2s;
+        }
+
+        .nav-link:hover {
+            color: white !important;
+            background: var(--burgundy);
+        }
+
+        .welcome-user {
+            color: var(--muted);
+            font-size: 12px;
+            white-space: nowrap;
+        }
+
+        .notification-badge {
+            display: inline-block;
+            background: #c0395d;
+            color: white;
+            font-size: 10px;
+            font-weight: 600;
+            min-width: 18px;
+            padding: 3px 6px;
+            border-radius: 20px;
+            text-align: center;
+            margin-left: 4px;
+            vertical-align: middle;
+        }
+
+        .btn-burgundy {
+            background: var(--burgundy);
+            color: white;
+            border: 1px solid var(--burgundy);
+            border-radius: 9px;
+            padding: 8px 16px;
+            font-weight: 500;
+            transition: 0.2s ease;
+        }
+
+        .btn-burgundy:hover {
+            background: #872b46;
+            border-color: #872b46;
+            color: white;
+            transform: translateY(-1px);
+        }
+
+        /* Main Layout */
+
+        .page-container {
+            max-width: 850px;
+            margin: 35px auto;
+            padding: 0 15px;
+        }
+
+        .welcome-text {
+            font-size: 24px;
+            font-weight: 600;
+            margin-bottom: 7px;
+        }
+
+        .subtitle {
+            color: var(--muted);
+            font-size: 13px;
+            margin-bottom: 28px;
+        }
+
+        /* Cards */
+
+        .custom-card {
+            background: var(--card);
+            border: 1px solid var(--border);
+            border-radius: 16px;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.18);
+        }
+
+        .create-card {
+            padding: 25px;
+            margin-bottom: 32px;
+        }
+
+        .section-heading {
+            font-size: 18px;
+            font-weight: 600;
+            margin-bottom: 18px;
+        }
+
+        /* Forms */
+
+        textarea,
+        .form-control {
+            background-color: var(--input);
+            color: var(--white);
+            border: 1px solid var(--border);
+            border-radius: 10px;
+            font-family: inherit;
         }
 
         textarea {
             width: 100%;
             min-height: 100px;
-            padding: 12px;
-            border: 1px solid #ced4da;
-            border-radius: 8px;
+            padding: 13px;
             resize: vertical;
+        }
+
+        textarea::placeholder,
+        .form-control::placeholder {
+            color: #96868c;
+        }
+
+        textarea:focus,
+        .form-control:focus {
+            background-color: var(--input);
+            color: var(--white);
+            border-color: var(--burgundy-light);
+            box-shadow: 0 0 0 3px rgba(112, 34, 56, 0.22);
+            outline: none;
         }
 
         input[type="file"] {
             max-width: 100%;
+            color: var(--muted);
+            font-size: 13px;
         }
 
-        .img-fluid {
-            max-width: 100%;
-            max-height: 450px;
-            object-fit: contain;
-            display: block;
-            margin-top: 15px;
+        input[type="file"]::file-selector-button {
+            background: var(--burgundy);
+            color: white;
+            border: none;
+            padding: 7px 12px;
+            border-radius: 7px;
+            margin-right: 10px;
+            cursor: pointer;
+        }
+
+        /* Buttons */
+
+        .btn-outline-burgundy {
+            background: transparent;
+            color: #df9aaf;
+            border: 1px solid var(--burgundy-light);
+            border-radius: 8px;
+        }
+
+        .btn-outline-burgundy:hover {
+            background: var(--burgundy);
+            color: white;
+            border-color: var(--burgundy);
+        }
+
+        .btn-delete {
+            background: transparent;
+            color: #ff8295;
+            border: 1px solid #a8324d;
+            border-radius: 8px;
+            padding: 6px 12px;
+            font-size: 12px;
+            transition: 0.2s;
+        }
+
+        .btn-delete:hover {
+            background: #a8324d;
+            color: white;
+            border-color: #a8324d;
+        }
+
+        .btn-delete-comment {
+            background: transparent;
+            color: #ff8295;
+            border: 1px solid #a8324d;
+            border-radius: 6px;
+            padding: 3px 9px;
+            font-size: 10px;
+            transition: 0.2s;
+        }
+
+        .btn-delete-comment:hover {
+            background: #a8324d;
+            color: white;
+        }
+
+        .btn-edit-comment {
+            background: transparent;
+            color: #df9aaf;
+            border: 1px solid var(--burgundy-light);
+            border-radius: 6px;
+            padding: 3px 9px;
+            font-size: 10px;
+            cursor: pointer;
+            list-style: none;
+        }
+
+        .btn-edit-comment:hover {
+            background: var(--burgundy);
+            color: white;
+        }
+
+        .edit-comment-form {
+            margin-top: 10px;
+        }
+
+        .edit-comment-form textarea {
+            min-height: 65px;
+            font-size: 12px;
+        }
+
+        /* News Feed */
+
+        .feed-heading {
+            font-size: 20px;
+            font-weight: 600;
+            margin-bottom: 18px;
         }
 
         .post-card {
-            background-color: white;
+            padding: 23px;
+            margin-bottom: 22px;
         }
-    </style>
+
+        .post-author {
+            font-size: 15px;
+            font-weight: 600;
+            color: var(--white);
+            margin-bottom: 4px;
+        }
+
+        .post-date {
+            color: var(--muted);
+            font-size: 11px;
+        }
+
+        .post-content {
+            font-size: 14px;
+            line-height: 1.8;
+            margin-top: 17px;
+            white-space: pre-wrap;
+            overflow-wrap: anywhere;
+        }
+
+        .post-image {
+            width: 100%;
+            max-height: 450px;
+            object-fit: contain;
+            background: #100d0f;
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            margin-top: 12px;
+        }
+
+        .post-actions {
+            border-top: 1px solid var(--border);
+            padding-top: 15px;
+            margin-top: 18px;
+        }
+
+        .like-count {
+            color: var(--muted);
+            font-size: 13px;
+        }
+
+        .share-info {
+            color: var(--muted);
+            font-size: 12px;
+            margin-top: 10px;
+            overflow-wrap: anywhere;
+        }
+
+        .share-info strong {
+            color: #df9aaf;
+            font-weight: 600;
+        }
+
+        /* Comments */
+
+        .comments-heading {
+            font-size: 14px;
+            font-weight: 600;
+            margin-bottom: 13px;
+        }
+
+        .comment-box {
+            background: var(--input);
+            border: 1px solid var(--border);
+            border-radius: 10px;
+            padding: 12px;
+            margin-bottom: 10px;
+        }
+
+        .comment-author {
+            font-size: 12px;
+            font-weight: 600;
+            color: #df9aaf;
+        }
+
+        .comment-date {
+            color: var(--muted);
+            font-size: 10px;
+        }
+
+        .comment-content {
+            font-size: 13px;
+            margin: 6px 0 0;
+            overflow-wrap: anywhere;
+        }
+
+        .reply-list {
+            margin: 12px 0 0 18px;
+            padding-left: 12px;
+            border-left: 2px solid var(--burgundy);
+        }
+
+        .reply-item {
+            background: rgba(112, 34, 56, 0.12);
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            padding: 9px 11px;
+            margin-bottom: 8px;
+        }
+
+        .reply-author {
+            color: #df9aaf;
+            font-size: 11px;
+            font-weight: 600;
+        }
+
+        .reply-date {
+            color: var(--muted);
+            font-size: 9px;
+        }
+
+        .reply-content {
+            color: var(--white);
+            font-size: 12px;
+            margin: 5px 0 0;
+            overflow-wrap: anywhere;
+        }
+
+        .reply-actions {
+            display: flex;
+            align-items: center;
+            gap: 7px;
+            flex-wrap: wrap;
+        }
+
+        .btn-reply-edit,
+        .btn-reply-delete {
+            background: transparent;
+            border-radius: 6px;
+            padding: 3px 9px;
+            font-size: 10px;
+            transition: 0.2s;
+        }
+
+        .btn-reply-edit {
+            color: #df9aaf;
+            border: 1px solid var(--burgundy-light);
+            cursor: pointer;
+            list-style: none;
+        }
+
+        .btn-reply-edit:hover {
+            background: var(--burgundy);
+            color: white;
+        }
+
+        .btn-reply-delete {
+            color: #ff8295;
+            border: 1px solid #a8324d;
+        }
+
+        .btn-reply-delete:hover {
+            background: #a8324d;
+            color: white;
+        }
+
+        .edit-reply-form {
+            margin-top: 9px;
+        }
+
+        .edit-reply-form textarea {
+            min-height: 55px;
+            font-size: 12px;
+        }
+
+        .reply-form {
+            margin: 10px 0 0 18px;
+        }
+
+        .reply-form textarea {
+            min-height: 52px;
+            font-size: 12px;
+        }
+
+        .comment-form {
+            margin-top: 15px;
+        }
+
+        .comment-form textarea {
+            min-height: 65px;
+        }
+
+        .empty-card {
+            padding: 35px 20px;
+            text-align: center;
+            color: var(--muted);
+        }
+
+        .empty-card h5 {
+            color: var(--white);
+        }
+
+        /* Responsive */
+
+        @media (max-width: 991px) {
+            .navbar-collapse {
+                padding-top: 15px;
+            }
+
+            .welcome-user {
+                display: block;
+                margin-top: 12px;
+            }
+
+            .logout-form {
+                margin-top: 12px;
+            }
+        }
+
+        @media (max-width: 576px) {
+            .page-container {
+                margin: 23px auto;
+            }
+
+            .create-card,
+            .post-card {
+                padding: 17px;
+            }
+
+            .welcome-text {
+                font-size: 20px;
+            }
+
+            .brand {
+                font-size: 22px;
+            }
+        }
+
+
+        /* BloomSpace visual refresh */
+        :root {
+            --black: #0b090b;
+            --dark: #151014;
+            --card: #1b151a;
+            --burgundy: #7b2945;
+            --burgundy-light: #ad4968;
+            --white: #fff5f7;
+            --muted: #c0aeb5;
+            --border: rgba(196, 105, 137,  0.19);
+            --input: #171116;
+        }
+
+        body {
+            background:
+                radial-gradient(ellipse at 12% 0%, rgba(123, 41, 69, .20), transparent 34%),
+                radial-gradient(ellipse at 90% 28%, rgba(91, 31, 52, .13), transparent 30%),
+                var(--black);
+            letter-spacing: .05px;
+        }
+
+        .navbar {
+            background: rgba(21, 16, 20, .92);
+            border-bottom: 1px solid var(--border);
+            box-shadow: 0 8px 28px rgba(0,0,0,.22);
+            backdrop-filter: blur(14px);
+            padding: 16px 0;
+        }
+
+        .brand {
+            font-size: 27px;
+            letter-spacing: -.8px;
+        }
+        .brand span { color: #dc7898; }
+
+        .nav-link {
+            padding: 9px 13px !important;
+            border: 1px solid transparent;
+            transition: background .2s ease, border-color .2s ease, color .2s ease;
+        }
+        .nav-link:hover {
+            background: rgba(123, 41, 69, .24);
+            border-color: var(--border);
+        }
+
+        .page-container {
+            max-width: 790px;
+            margin: 42px auto;
+        }
+
+        .welcome-text {
+            font-size: clamp(23px, 3vw, 29px);
+            letter-spacing: -.8px;
+        }
+        .subtitle { font-size: 13px; color: #bdaab1; }
+
+        .custom-card {
+            background: linear-gradient(145deg, rgba(32, 23, 29, .98), rgba(23, 17, 21, .98));
+            border: 1px solid rgba(196, 105, 137, .18);
+            border-radius: 19px;
+            box-shadow: 0 14px 38px rgba(0,0,0,.24);
+            transition: border-color .22s ease, transform .22s ease, box-shadow .22s ease;
+        }
+        .post-card:hover {
+            border-color: rgba(196, 105, 137, .34);
+            box-shadow: 0 18px 44px rgba(0,0,0,.31);
+        }
+
+        .create-card {
+            padding: 28px;
+            position: relative;
+            overflow: hidden;
+        }
+        .create-card::before {
+            content: "";
+            position: absolute;
+            top: 0; left: 0; right: 0;
+            height: 3px;
+            background: linear-gradient(90deg, #702238, #d87998, #702238);
+        }
+        .section-heading, .feed-heading {
+            letter-spacing: -.35px;
+        }
+        .feed-heading {
+            font-size: 19px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        .feed-heading::after {
+            content: "";
+            height: 1px;
+            flex: 1;
+            background: linear-gradient(90deg, var(--border), transparent);
+        }
+
+        textarea, .form-control {
+            background-color: rgba(12, 9, 12, .72);
+            border: 1px solid rgba(196, 105, 137, .20);
+            border-radius: 12px;
+            padding: 12px 14px;
+            transition: border-color .2s ease, box-shadow .2s ease;
+        }
+        textarea:focus, .form-control:focus {
+            background-color: rgba(12, 9, 12, .9);
+            border-color: #a84b69;
+            box-shadow: 0 0 0 4px rgba(168, 75, 105, .13);
+        }
+
+        .btn-burgundy {
+            background: linear-gradient(135deg, #87304e, #682039);
+            border: 1px solid rgba(222, 126, 157, .22);
+            border-radius: 10px;
+            padding: 9px 17px;
+            box-shadow: 0 5px 14px rgba(104, 32, 57, .18);
+        }
+        .btn-burgundy:hover {
+            background: linear-gradient(135deg, #a23b5e, #7a2945);
+            box-shadow: 0 8px 18px rgba(104, 32, 57, .28);
+        }
+        .btn-outline-burgundy {
+            color: #e8a9bc;
+            border-color: rgba(199, 100, 135, .58);
+            border-radius: 9px;
+            padding: 6px 13px;
+            transition: all .2s ease;
+        }
+        .btn-outline-burgundy:hover {
+            background: rgba(123, 41, 69, .28);
+            border-color: #b85878;
+            color: #fff5f7;
+            transform: translateY(-1px);
+        }
+
+        .post-card {
+            padding: 25px;
+            margin-bottom: 24px;
+        }
+        .post-author {
+            font-size: 15px;
+            font-weight: 600;
+            letter-spacing: .1px;
+        }
+        .post-date { color: #a9959d; }
+        .post-content {
+            font-size: 14px;
+            line-height: 1.9;
+            margin-top: 18px;
+        }
+        .post-image {
+            max-height: 480px;
+            border-radius: 14px;
+            border-color: rgba(196, 105, 137, .18);
+        }
+        .post-actions {
+            border-top-color: rgba(196, 105, 137, .17);
+            padding-top: 17px;
+            margin-top: 20px;
+        }
+        .like-count { color: #c4b2b9; font-size: 12px; }
+        .share-info {
+            color: #bdaab1;
+            font-size: 11px;
+            margin-top: 9px;
+            padding: 8px 11px;
+            background: rgba(123, 41, 69, .11);
+            border: 1px solid rgba(196, 105, 137, .13);
+            border-radius: 9px;
+        }
+        .share-info strong { color: #e4a0b6; }
+
+        .comment-box {
+            background: rgba(12, 9, 12, .48);
+            border-color: rgba(196, 105, 137, .15);
+            border-radius: 12px;
+            padding: 14px;
+        }
+        .comment-author, .reply-author { color: #e6a0b7; }
+        .reply-item {
+            background: rgba(123, 41, 69, .10);
+            border-color: rgba(196, 105, 137, .14);
+            border-radius: 10px;
+        }
+        .btn-delete, .btn-delete-comment, .btn-reply-delete {
+            border-radius: 8px;
+        }
+        .empty-card {
+            border-style: dashed;
+            background: rgba(27, 21, 26, .72);
+            border-radius: 18px;
+        }
+
+        @media (max-width: 576px) {
+            .page-container { margin: 25px auto; padding: 0 13px; }
+            .create-card, .post-card { padding: 18px; border-radius: 15px; }
+            .navbar { padding: 12px 0; }
+            .brand { font-size: 23px; }
+            .post-image { max-height: 360px; }
+        }
+
+        /* Image stage: blurred copy fills the sides, original stays uncropped */
+        .post-image-stage {
+            position: relative;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 100%;
+            min-height: 300px;
+            max-height: 560px;
+            margin: 14px auto 0;
+            overflow: hidden;
+            isolation: isolate;
+            background: #100d0f;
+            border: 1px solid rgba(196, 105, 137, .2);
+            border-radius: 14px;
+        }
+        .post-image-stage::before {
+            content: "";
+            position: absolute;
+            inset: -22px;
+            z-index: -1;
+            background-image: var(--post-image-bg);
+            background-position: center;
+            background-size: cover;
+            filter: blur(22px) brightness(.48);
+            transform: scale(1.08);
+        }
+        .post-image-stage::after {
+            content: "";
+            position: absolute;
+            inset: 0;
+            z-index: -1;
+            background: linear-gradient(90deg, rgba(13, 10, 13, .28), transparent 35%, transparent 65%, rgba(13, 10, 13, .28));
+        }
+        .post-image-stage .post-image {
+            display: block;
+            width: auto;
+            height: auto;
+            max-width: 100%;
+            max-height: 520px;
+            object-fit: contain;
+            margin: 0 auto;
+            border: 0;
+            border-radius: 0;
+            background: transparent;
+            box-shadow: 0 8px 30px rgba(0, 0, 0, .28);
+        }
+        @media (max-width: 576px) {
+            .post-image-stage {
+                min-height: 240px;
+                max-height: 440px;
+                border-radius: 12px;
+            }
+            .post-image-stage .post-image { max-height: 420px; }
+        }
+
+
+        /* Refined post header and feed alignment */
+        .post-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 14px;
+            min-width: 0;
+        }
+        .post-identity {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            min-width: 0;
+        }
+        .post-avatar {
+            width: 46px;
+            height: 46px;
+            flex: 0 0 46px;
+            display: grid;
+            place-items: center;
+            overflow: hidden;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #96334f, #351923);
+            border: 2px solid rgba(220, 139, 165, .55);
+            color: #fff5f7;
+            font-size: 17px;
+            font-weight: 700;
+            box-shadow: 0 3px 12px rgba(0, 0, 0, .25);
+        }
+        .post-avatar img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+        .post-author-details { min-width: 0; }
+        .post-author { color: #fff2f5; line-height: 1.35; }
+        .post-date { display: block; margin-top: 3px; font-size: 11px; }
+        .post-menu { position: relative; flex: 0 0 auto; }
+        .post-menu > summary {
+            list-style: none;
+            cursor: pointer;
+            width: 36px;
+            height: 36px;
+            display: grid;
+            place-items: center;
+            border: 1px solid rgba(199, 100, 135, .4);
+            border-radius: 10px;
+            color: #e8a9bc;
+            font-weight: 700;
+            letter-spacing: 2px;
+        }
+        .post-menu > summary::-webkit-details-marker { display: none; }
+        .post-menu[open] > summary, .post-menu > summary:hover {
+            background: rgba(123, 41, 69, .28);
+            color: #fff;
+        }
+        .post-menu-panel {
+            position: absolute;
+            right: 0;
+            top: 42px;
+            z-index: 20;
+            min-width: 155px;
+            padding: 6px;
+            background: #21181e;
+            border: 1px solid rgba(199, 100, 135, .35);
+            border-radius: 11px;
+            box-shadow: 0 12px 28px rgba(0, 0, 0, .4);
+        }
+        .post-menu-panel a, .post-menu-panel button {
+            display: block;
+            width: 100%;
+            padding: 9px 10px;
+            border: 0;
+            border-radius: 7px;
+            background: transparent;
+            color: #f3e7eb;
+            text-align: left;
+            text-decoration: none;
+            font: inherit;
+            font-size: 12px;
+        }
+        .post-menu-panel a:hover { background: rgba(150, 51, 79, .25); }
+        .post-menu-panel button { color: #ff9aaa; }
+        .post-menu-panel button:hover { background: rgba(168, 50, 77, .2); }
+        .post-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 18px; }
+        .post-actions form { display: flex; align-items: center; flex-wrap: wrap; gap: 9px; margin: 0; }
+        .share-block { margin-top: 12px; }
+        .share-block form { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+        .share-info { line-height: 1.6; overflow-wrap: anywhere; }
+        .comments-heading { margin-bottom: 14px; }
+        .comment-box { margin-bottom: 13px; }
+        .reply-list { margin-top: 13px; }
+        .reply-form, .comment-form { max-width: 100%; }
+        .reply-actions { justify-content: flex-end; }
+        @media (max-width: 576px) {
+            .post-avatar { width: 40px; height: 40px; flex-basis: 40px; }
+            .post-card { padding: 16px; }
+            .post-header { align-items: flex-start; }
+            .post-menu-panel { right: 0; }
+            .reply-list { margin-left: 8px; padding-left: 9px; }
+            .reply-form { margin-left: 8px; }
+        }
+
+
+        /* Compact social action bar and comment controls */
+        .compact-post-actions {
+            display: flex;
+            align-items: center;
+            gap: 22px;
+            flex-wrap: nowrap;
+            padding: 12px 0 10px;
+            margin-top: 15px;
+            border-top: 1px solid var(--border);
+        }
+        .compact-post-actions .action-form {
+            display: inline-flex;
+            align-items: center;
+            gap: 7px;
+            margin: 0;
+        }
+        .icon-action {
+            width: 36px;
+            height: 36px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 5px;
+            padding: 0;
+            border: 1px solid rgba(199, 100, 135, .48);
+            border-radius: 10px;
+            background: rgba(123, 41, 69, .10);
+            color: #e8a9bc;
+            text-decoration: none;
+            font-size: 20px;
+            line-height: 1;
+            cursor: pointer;
+            transition: .2s ease;
+        }
+        .icon-action:hover {
+            color: #fff5f7;
+            background: rgba(123, 41, 69, .32);
+            border-color: #b85878;
+            transform: translateY(-1px);
+        }
+        .icon-action.liked { color: #ff789d; }
+        .comment-jump { font-size: 17px; }
+        .comment-toggle[aria-expanded="true"] {
+            color: #fff5f7;
+            background: rgba(123, 41, 69, .38);
+            border-color: #c46b89;
+        }
+        .comments-section[hidden] { display: none !important; }
+        .action-count {
+            color: var(--muted);
+            font-size: 12px;
+            min-width: 8px;
+        }
+        .compact-share-info {
+            margin-top: 2px;
+            padding: 7px 10px;
+        }
+        .comments-section { margin-top: 14px !important; }
+        .comments-heading { margin-bottom: 9px; }
+        .comment-box {
+            padding: 10px 11px;
+            margin-bottom: 8px;
+        }
+        .comment-content { margin-top: 4px; }
+        .reply-list {
+            margin-top: 8px;
+            margin-left: 12px;
+            padding-left: 10px;
+        }
+        .reply-item {
+            padding: 8px 10px;
+            margin-bottom: 6px;
+        }
+        .reply-form, .comment-form { margin-top: 8px; }
+        .reply-form textarea.compact-input,
+        .comment-form textarea.compact-input {
+            min-height: 42px;
+            height: 42px;
+            padding: 9px 11px;
+            font-size: 12px;
+            resize: vertical;
+        }
+        .comment-form .btn,
+        .reply-form .btn {
+            margin-top: 6px !important;
+            padding: 5px 11px;
+            font-size: 11px;
+        }
+        @media (max-width: 576px) {
+            .compact-post-actions { gap: 17px; }
+            .icon-action { width: 33px; height: 33px; }
+            .action-count { font-size: 11px; }
+            .reply-list { margin-left: 7px; padding-left: 8px; }
+        }
+\n    </style>
 </head>
 
 <body>
 
-<div class="container">
+<!-- Navigation Bar -->
 
-    <div class="row">
+<nav class="navbar navbar-expand-lg sticky-top">
+    <div class="container">
 
-        <div class="col-md-8">
+        <a href="/" class="brand">
+            Bloom<span>Space</span> ✿
+        </a>
 
-            <!-- Create Post Section -->
-            <div class="card p-4 mb-4">
+        <button class="navbar-toggler"
+                type="button"
+                data-bs-toggle="collapse"
+                data-bs-target="#mainNavbar"
+                aria-controls="mainNavbar"
+                aria-expanded="false"
+                aria-label="Toggle navigation">
 
-                <h5>What's on your mind?</h5>
+            <span class="navbar-toggler-icon"></span>
+        </button>
+
+        <div class="collapse navbar-collapse" id="mainNavbar">
+
+            <ul class="navbar-nav ms-auto align-items-lg-center">
+
+                <li class="nav-item">
+                    <a class="nav-link" href="/">Home</a>
+                </li>
+
+                <li class="nav-item">
+                    <a class="nav-link" href="/users/profile/">
+                        My Profile
+                    </a>
+                </li>
+
+                <li class="nav-item">
+                    <a class="nav-link" href="{% url 'search_users' %}">
+                        Search Users
+                    </a>
+                </li>
+
+                <li class="nav-item">
+                    <a class="nav-link" href="{% url 'friends_list' %}">
+                        My Friends
+                    </a>
+                </li>
+
+                <li class="nav-item">
+                    <a class="nav-link" href="{% url 'friend_requests' %}">
+                        Requests
+                    </a>
+                </li>
+
+                <li class="nav-item">
+                    <a class="nav-link" href="{% url 'notification_list' %}">
+                        Notifications
+
+                        {% if unread_notification_count > 0 %}
+                            <span class="notification-badge">
+                                {{ unread_notification_count }}
+                            </span>
+                        {% endif %}
+                    </a>
+                </li>
+
+            </ul>
+
+            <span class="welcome-user ms-lg-3">
+                Welcome, {{ request.user.username }} ♡
+            </span>
+
+            <!-- Logout Button -->
+
+            <form method="POST"
+                  action="{% url 'logout' %}"
+                  class="logout-form ms-lg-3">
+
+                {% csrf_token %}
+
+                <button type="submit" class="btn btn-burgundy btn-sm">
+                    Logout
+                </button>
+
+            </form>
+
+        </div>
+    </div>
+</nav>
+
+
+<div class="page-container">
+
+    <!-- Welcome Section -->
+
+    <div class="mb-4">
+
+        <h4 class="welcome-text">
+            Hello, {{ request.user.username }}!
+        </h4>
+
+        <p class="subtitle">
+            Share your moments and connect with your community.
+        </p>
+
+    </div>
+
+
+    <!-- Create Post Section -->
+
+    <div class="custom-card create-card">
+
+        <h5 class="section-heading">
+            What's on your mind? ✨
+        </h5>
+
+        <form method="POST"
+              action="{% url 'create_post' %}"
+              enctype="multipart/form-data">
+
+            {% csrf_token %}
+
+            {{ form.content }}
+
+            <div class="mt-3">
+                {{ form.image }}
+            </div>
+
+            <button type="submit"
+                    class="btn btn-burgundy mt-3 w-100">
+                Share Post ♡
+            </button>
+
+        </form>
+
+    </div>
+
+
+    <!-- News Feed -->
+
+    <h5 class="feed-heading">
+        Your News Feed
+    </h5>
+
+
+    {% for post in posts %}
+
+        <div class="custom-card post-card">
+
+            <!-- Post Header -->
+            <div class="post-header">
+                <div class="post-identity">
+                    <div class="post-avatar">
+                        {% if post.author.profile.profile_picture %}
+                            <img src="{{ post.author.profile.profile_picture.url }}" alt="{{ post.author.username }} profile photo">
+                        {% else %}
+                            <span>{{ post.author.username|first|upper }}</span>
+                        {% endif %}
+                    </div>
+                    <div class="post-author-details">
+                        <div class="post-author">{{ post.author.username }}</div>
+                        <small class="post-date">{{ post.created_at|date:"d M Y, h:i A" }}</small>
+                    </div>
+                </div>
+
+                {% if post.author == request.user %}
+                    <details class="post-menu">
+                        <summary aria-label="Post options" title="Post options">•••</summary>
+                        <div class="post-menu-panel">
+                            <a href="{% url 'edit_post' post.id %}">✏️ Edit post</a>
+                            <form method="POST" action="{% url 'delete_post' post.id %}"
+                                  onsubmit="return confirm('Are you sure you want to delete this post?');">
+                                {% csrf_token %}
+                                <button type="submit">🗑 Delete post</button>
+                            </form>
+                        </div>
+                    </details>
+                {% endif %}
+            </div>
+
+
+            <!-- Post Content -->
+
+            <p class="post-content">
+                {{ post.content }}
+            </p>
+
+
+            <!-- Post Image -->
+
+            {% if post.image %}
+
+                <div class="post-image-stage"
+                     style="--post-image-bg: url('{{ post.image.url }}');">
+                    <img src="{{ post.image.url }}"
+                         class="post-image"
+                         alt="Post image">
+                </div>
+
+            {% endif %}
+
+
+            <!-- Compact Like, Share and Comment Actions -->
+            <div class="post-actions compact-post-actions">
+                <form method="POST" action="{% url 'like_post' post.id %}" class="action-form">
+                    {% csrf_token %}
+                    {% if request.user in post.likes.all %}
+                        <button type="submit"
+                                class="icon-action liked"
+                                aria-label="Unlike post"
+                                title="Unlike">
+                            ♥
+                        </button>
+                    {% else %}
+                        <button type="submit"
+                                class="icon-action"
+                                aria-label="Like post"
+                                title="Like">
+                            ♡
+                        </button>
+                    {% endif %}
+                    <span class="action-count">{{ post.like_count }}</span>
+                </form>
+
+                <form method="POST" action="{% url 'share_post' post.id %}" class="action-form">
+                    {% csrf_token %}
+                    <button type="submit"
+                            class="icon-action"
+                            aria-label="Share post"
+                            title="Share post">
+                        ↗
+                    </button>
+                    <span class="action-count">{{ post.shares.count }}</span>
+                </form>
+
+                <button type="button"
+                        class="icon-action comment-jump comment-toggle"
+                        data-comments-target="comments-{{ post.id }}"
+                        aria-controls="comments-{{ post.id }}"
+                        aria-expanded="false"
+                        aria-label="Show comments and replies"
+                        title="Show comments and replies">
+                    <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M21 11.5a8.4 8.4 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.4 8.4 0 0 1-3.8-.9L3 21l1.9-5.7a8.4 8.4 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.4 8.4 0 0 1 3.8-.9h.5a8.5 8.5 0 0 1 8 8v.5z"></path>
+                    </svg>
+                    <span class="action-count">{{ post.comments.count }}</span>
+                </button>
+            </div>
+
+            {% if post.likes.all %}
+                <div class="share-info compact-share-info">
+                    <strong>Liked by:</strong>
+                    {% for user in post.likes.all %}
+                        {{ user.username }}{% if not forloop.last %}, {% endif %}
+                    {% endfor %}
+                </div>
+            {% endif %}
+
+
+            <!-- Comments Section -->
+
+            <div class="comments-section mt-3" id="comments-{{ post.id }}" hidden>
+
+                <h6 class="comments-heading">
+                    Comments 💬
+                </h6>
+
+
+                {% for comment in post.comments.all %}
+
+                    <div class="comment-box">
+
+                        <div class="d-flex justify-content-between align-items-center flex-wrap gap-2">
+
+                            <div>
+
+                                <span class="comment-author">
+                                    {{ comment.author.username }}
+                                </span>
+
+                                <small class="comment-date ms-2">
+                                    {{ comment.created_at|date:"d M Y, h:i A" }}
+                                </small>
+
+                            </div>
+
+                            <!-- Edit and Delete Comment: Only Comment Owner -->
+
+                            {% if comment.author == request.user %}
+
+                                <div class="d-flex gap-2 align-items-center">
+
+                                    <details>
+                                        <summary class="btn-edit-comment">
+                                            Edit
+                                        </summary>
+
+                                        <form method="POST"
+                                              action="{% url 'edit_comment' comment.id %}"
+                                              class="edit-comment-form">
+
+                                            {% csrf_token %}
+
+                                            <textarea name="content"
+                                                      class="form-control"
+                                                      rows="2"
+                                                      required>{{ comment.content }}</textarea>
+
+                                            <button type="submit"
+                                                    class="btn btn-burgundy btn-sm mt-2">
+                                                Save Changes
+                                            </button>
+
+                                        </form>
+                                    </details>
+
+                                    <form method="POST"
+                                          action="{% url 'delete_comment' comment.id %}"
+                                          onsubmit="return confirm('Are you sure you want to delete this comment?');">
+
+                                        {% csrf_token %}
+
+                                        <button type="submit"
+                                                class="btn-delete-comment">
+                                            Delete
+                                        </button>
+
+                                    </form>
+
+                                </div>
+
+                            {% endif %}
+
+                        </div>
+
+                        <p class="comment-content">
+                            {{ comment.content }}
+                        </p>
+
+                        <!-- Replies to this Comment -->
+
+                        {% if comment.replies.all %}
+                            <div class="reply-list">
+                                {% for reply in comment.replies.all %}
+                                    <div class="reply-item">
+                                        <div class="d-flex justify-content-between align-items-center flex-wrap gap-2">
+                                            <div>
+                                                <span class="reply-author">
+                                                    {{ reply.author.username }}
+                                                </span>
+                                                <small class="reply-date ms-2">
+                                                    {{ reply.created_at|date:"d M Y, h:i A" }}
+                                                </small>
+                                            </div>
+
+                                            <!-- Edit and Delete Reply: Only Reply Owner -->
+                                            {% if reply.author == request.user %}
+                                                <div class="reply-actions">
+                                                    <details>
+                                                        <summary class="btn-reply-edit">
+                                                            Edit
+                                                        </summary>
+
+                                                        <form method="POST"
+                                                              action="{% url 'edit_reply' reply.id %}"
+                                                              class="edit-reply-form">
+                                                            {% csrf_token %}
+
+                                                            <textarea name="content"
+                                                                      class="form-control"
+                                                                      rows="2"
+                                                                      required>{{ reply.content }}</textarea>
+
+                                                            <button type="submit"
+                                                                    class="btn btn-burgundy btn-sm mt-2">
+                                                                Save Changes
+                                                            </button>
+                                                        </form>
+                                                    </details>
+
+                                                    <form method="POST"
+                                                          action="{% url 'delete_reply' reply.id %}"
+                                                          onsubmit="return confirm('Are you sure you want to delete this reply?');">
+                                                        {% csrf_token %}
+
+                                                        <button type="submit"
+                                                                class="btn-reply-delete">
+                                                            Delete
+                                                        </button>
+                                                    </form>
+                                                </div>
+                                            {% endif %}
+                                        </div>
+
+                                        <p class="reply-content">
+                                            {{ reply.content }}
+                                        </p>
+                                    </div>
+                                {% endfor %}
+                            </div>
+                        {% endif %}
+
+                        <!-- Add Reply Form -->
+
+                        <form method="POST"
+                              action="{% url 'add_reply' comment.id %}"
+                              class="reply-form">
+
+                            {% csrf_token %}
+
+                            <textarea name="content"
+                                      class="form-control compact-input"
+                                      rows="1"
+                                      placeholder="Write a reply..."
+                                      required></textarea>
+
+                            <button type="submit"
+                                    class="btn btn-outline-burgundy btn-sm mt-2">
+                                Reply
+                            </button>
+
+                        </form>
+
+                    </div>
+
+                {% empty %}
+
+                    <p class="text-muted small">
+                        No comments yet. Be the first to comment.
+                    </p>
+
+                {% endfor %}
+
+
+                <!-- Add Comment Form -->
 
                 <form method="POST"
-                      action="{% url 'create_post' %}"
-                      enctype="multipart/form-data">
+                      action="{% url 'add_comment' post.id %}"
+                      class="comment-form">
 
                     {% csrf_token %}
 
-                    {{ form.content }}
-
-                    <div class="mt-3">
-                        {{ form.image }}
-                    </div>
+                    <textarea name="content"
+                              class="form-control compact-input"
+                              rows="1"
+                              placeholder="Write a comment..."
+                              required></textarea>
 
                     <button type="submit"
-                            class="btn btn-primary mt-3 w-100">
-                        Create Post
+                            class="btn btn-burgundy btn-sm mt-2">
+                        Add Comment
                     </button>
 
                 </form>
 
             </div>
 
-            <!-- News Feed Section -->
-            <h4 class="mb-3">News Feed</h4>
-
-            {% for post in posts %}
-
-                <div class="card post-card p-4 mb-3">
-
-                    <h5>{{ post.author.username }}</h5>
-
-                    <small class="text-muted">
-                        {{ post.created_at|date:"d M Y, h:i A" }}
-                    </small>
-
-                    <p class="mt-3">{{ post.content }}</p>
-
-                    <!-- Post Image -->
-                    {% if post.image %}
-                        <img src="{{ post.image.url }}"
-                             class="img-fluid rounded"
-                             alt="Post image">
-                    {% endif %}
-
-                    <!-- Like / Unlike Button -->
-                    <form method="POST"
-                          action="{% url 'like_post' post.id %}"
-                          class="mt-3">
-
-                        {% csrf_token %}
-
-                        {% if request.user in post.likes.all %}
-
-                            <button type="submit"
-                                    class="btn btn-outline-primary btn-sm">
-                                Unlike
-                            </button>
-
-                        {% else %}
-
-                            <button type="submit"
-                                    class="btn btn-primary btn-sm">
-                                Like
-                            </button>
-
-                        {% endif %}
-
-                        <span class="ms-2">
-                            {{ post.like_count }} Likes
-                        </span>
-
-                    </form>
+        </div>
 
 
-<!-- Comments Section -->
-<div class="mt-4">
+    {% empty %}
 
-    <h6>Comments</h6>
+        <div class="custom-card empty-card">
 
-    {% for comment in post.comments.all %}
+            <h5>No posts yet!</h5>
 
-        <div class="border rounded p-2 mb-2">
-
-            <strong>{{ comment.author.username }}</strong>
-
-            <small class="text-muted">
-                {{ comment.created_at|date:"d M Y, h:i A" }}
-            </small>
-
-            <p class="mb-0 mt-1">
-                {{ comment.content }}
+            <p class="mb-0">
+                Share your first moment with the community.
             </p>
 
         </div>
 
-    {% empty %}
-
-        <p class="text-muted">No comments yet.</p>
-
     {% endfor %}
 
-    <!-- Add Comment Form -->
-    <form method="POST"
-          action="{% url 'add_comment' post.id %}"
-          class="mt-3">
-
-        {% csrf_token %}
-
-        <textarea name="content"
-                  class="form-control"
-                  rows="2"
-                  placeholder="Write a comment..."
-                  required></textarea>
-
-        <button type="submit"
-                class="btn btn-success btn-sm mt-2">
-            Add Comment
-        </button>
-
-    </form>
-
 </div>
 
 
-                </div>
+<script>
+    // Open or close the comments and replies for the selected post.
+    document.querySelectorAll('.comment-toggle').forEach(function (button) {
+        button.addEventListener('click', function () {
+            const targetId = button.getAttribute('data-comments-target');
+            const commentsSection = document.getElementById(targetId);
+            if (!commentsSection) return;
 
-            {% empty %}
+            const willOpen = commentsSection.hidden;
+            commentsSection.hidden = !willOpen;
+            button.setAttribute('aria-expanded', String(willOpen));
+            button.setAttribute('aria-label', willOpen ? 'Hide comments and replies' : 'Show comments and replies');
+            button.setAttribute('title', willOpen ? 'Hide comments and replies' : 'Show comments and replies');
+        });
+    });
+</script>
 
-                <div class="card p-4">
-                    No posts available yet. Be the first to post!
-                </div>
-
-            {% endfor %}
-
-        </div>
-
-    </div>
-
-</div>
-
-<!-- Bootstrap JavaScript -->
 <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
 
 </body>

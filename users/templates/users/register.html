@@ -1,25 +1,207 @@
-
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
-    <title>Register - Social Platform</title>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BloomSpace | Register</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --black: #0b090b;
+            --card: #1b151a;
+            --card-soft: #21191f;
+            --burgundy: #7b2945;
+            --burgundy-light: #ad4968;
+            --pink: #e18aa5;
+            --white: #fff5f7;
+            --muted: #c0aeb5;
+            --border: #392630;
+            --error: #ff9bad;
+        }
+
+        * { box-sizing: border-box; }
+
+        body {
+            margin: 0;
+            min-height: 100vh;
+            padding: 28px 16px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--white);
+            font-family: 'Poppins', sans-serif;
+            background:
+                radial-gradient(ellipse at 12% 18%, rgba(112, 34, 56, .28), transparent 38%),
+                radial-gradient(ellipse at 88% 82%, rgba(112, 34, 56, .16), transparent 35%),
+                var(--black);
+        }
+
+        .register-container {
+            position: relative;
+            overflow: hidden;
+            width: 100%;
+            max-width: 470px;
+            padding: 38px 38px 33px;
+            background: linear-gradient(145deg, rgba(33, 25, 31, .98), rgba(27, 21, 26, .98));
+            border: 1px solid var(--border);
+            border-radius: 21px;
+            box-shadow: 0 22px 65px rgba(0, 0, 0, .38);
+        }
+
+        .register-container::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 4px;
+            background: linear-gradient(90deg, var(--burgundy), var(--pink), var(--burgundy));
+        }
+
+        .brand {
+            text-align: center;
+            color: var(--white);
+            font-size: 31px;
+            font-weight: 800;
+            letter-spacing: -1.2px;
+            margin-bottom: 8px;
+        }
+
+        .brand span { color: var(--pink); }
+        .brand-mark { color: var(--white) !important; font-size: 25px; margin-left: 2px; }
+
+        .subtitle {
+            text-align: center;
+            color: var(--muted);
+            font-size: 13px;
+            line-height: 1.7;
+            margin: 0 0 27px;
+        }
+
+        h1 {
+            text-align: center;
+            font-size: 23px;
+            font-weight: 700;
+            margin: 0 0 23px;
+        }
+
+        form p {
+            margin: 0 0 15px;
+            color: #e4d6da;
+            font-size: 13px;
+        }
+
+        form label {
+            display: block;
+            margin-bottom: 7px;
+            font-weight: 500;
+        }
+
+        input[type="text"],
+        input[type="password"],
+        input[type="email"] {
+            display: block;
+            width: 100%;
+            min-height: 45px;
+            padding: 11px 13px;
+            color: var(--white);
+            background: #100c10;
+            border: 1px solid #49313a;
+            border-radius: 10px;
+            outline: none;
+            font: inherit;
+            font-size: 13px;
+            transition: border-color .2s ease, box-shadow .2s ease;
+        }
+
+        input:focus {
+            border-color: var(--burgundy-light);
+            box-shadow: 0 0 0 3px rgba(150, 51, 79, .20);
+        }
+
+        input:-webkit-autofill,
+        input:-webkit-autofill:hover,
+        input:-webkit-autofill:focus {
+            -webkit-text-fill-color: var(--white);
+            box-shadow: 0 0 0 1000px #100c10 inset;
+            transition: background-color 5000s ease-in-out 0s;
+        }
+
+        ul.errorlist {
+            color: var(--error);
+            font-size: 12px;
+            line-height: 1.6;
+            margin: 6px 0;
+            padding-left: 18px;
+        }
+
+        .helptext {
+            display: block;
+            color: #a9959d;
+            font-size: 11px;
+            line-height: 1.6;
+            margin-top: 6px;
+        }
+
+        .submit-button {
+            width: 100%;
+            min-height: 47px;
+            margin-top: 8px;
+            padding: 12px 16px;
+            color: #fff;
+            background: linear-gradient(135deg, var(--burgundy-light), var(--burgundy));
+            border: 1px solid #a34a67;
+            border-radius: 10px;
+            font-family: inherit;
+            font-size: 14px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: transform .2s ease, box-shadow .2s ease;
+        }
+
+        .submit-button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 9px 22px rgba(123, 41, 69, .30);
+        }
+
+        .login-link {
+            text-align: center;
+            margin-top: 23px;
+            color: var(--muted);
+            font-size: 12px;
+        }
+
+        .login-link a {
+            color: var(--pink);
+            text-decoration: none;
+            font-weight: 600;
+        }
+
+        .login-link a:hover { text-decoration: underline; }
+
+        @media (max-width: 480px) {
+            .register-container { padding: 33px 23px 28px; }
+            .brand { font-size: 28px; }
+        }
+    </style>
 </head>
 <body>
+    <main class="register-container">
+        <div class="brand">Bloom<span>Space</span><span class="brand-mark"> ✿</span></div>
+        <p class="subtitle">Join our community and start connecting.</p>
 
-    <h1>Create Your Account</h1>
+        <h1>Create Your Account</h1>
 
-    <form method="POST">
-        {% csrf_token %}
+        <form method="POST">
+            {% csrf_token %}
+            {{ form.as_p }}
+            <button type="submit" class="submit-button">Create Your BloomSpace Account</button>
+        </form>
 
-        {{ form.as_p }}
-
-        <button type="submit">Register</button>
-    </form>
-
-    <p>
-        Already have an account?
-        <a href="{% url 'login' %}">Login</a>
-    </p>
-
+        <div class="login-link">
+            Already have an account?
+            <a href="{% url 'login' %}">Login</a>
+        </div>
+    </main>
 </body>
 </html>

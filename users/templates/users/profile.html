@@ -1,168 +1,121 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
-    <title>{{ profile_user.username }} - Profile</title>
-
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
-          rel="stylesheet">
-
+    <title>{{ profile_user.username }} | BloomSpace</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
     <style>
-        body {
-            background-color: #f0f2f5;
-        }
-
-        .profile-container {
-            max-width: 850px;
-            margin: 30px auto;
-        }
-
-        .cover-photo {
-            width: 100%;
-            height: 220px;
-            object-fit: cover;
-            background-color: #dce3eb;
-            border-radius: 12px 12px 0 0;
-        }
-
-        .profile-picture {
-            width: 140px;
-            height: 140px;
-            border-radius: 50%;
-            object-fit: cover;
-            border: 5px solid white;
-            background-color: #e9ecef;
-        }
-
-        .card {
-            border: none;
-            border-radius: 12px;
-            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
-        }
+        :root{--black:#0b090b;--dark:#151014;--card:#1b151a;--burgundy:#7b2945;--accent:#ad4968;--white:#fff5f7;--muted:#c0aeb5;--border:rgba(196,105,137,.2)}
+        *{box-sizing:border-box;margin:0;padding:0}
+        body{min-height:100vh;padding:30px 15px 45px;background:radial-gradient(ellipse at 12% 0%,rgba(123,41,69,.2),transparent 35%),var(--black);color:var(--white);font-family:'Poppins',sans-serif}
+        .container{max-width:900px;margin:0 auto}
+        .topbar{display:flex;align-items:center;justify-content:space-between;margin-bottom:20px}
+        .brand{color:var(--white);font-size:25px;font-weight:800;letter-spacing:-.8px;text-decoration:none}.brand span{color:#dc7898}
+        .btn{display:inline-flex;align-items:center;justify-content:center;padding:10px 16px;border-radius:10px;background:linear-gradient(135deg,#87304e,#682039);border:1px solid rgba(222,126,157,.22);color:#fff;text-decoration:none;font-size:12px;font-weight:600;transition:.2s}
+        .btn:hover{background:linear-gradient(135deg,#a23b5e,#7a2945);transform:translateY(-1px)}
+        .btn.secondary{background:transparent;border:1px solid var(--border);color:#e8a9bc}.btn.secondary:hover{background:rgba(123,41,69,.2)}
+        .card{background:linear-gradient(145deg,rgba(32,23,29,.98),rgba(23,17,21,.98));border:1px solid var(--border);border-radius:19px;overflow:hidden;box-shadow:0 14px 38px rgba(0,0,0,.24);margin-bottom:22px}
+        .cover-wrap{height:245px;position:relative;background:linear-gradient(120deg,#702238,#21151c 55%,#96334f)}
+        .cover{width:100%;height:100%;object-fit:cover;display:block}
+        .cover-wrap:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 45%,rgba(10,7,10,.38))}
+        .profile-body{padding:0 30px 28px}
+        .profile-top{display:flex;justify-content:space-between;align-items:flex-end;gap:18px;margin-top:-58px;position:relative;z-index:1}
+        .identity{display:flex;align-items:flex-end;gap:17px;min-width:0}
+        .avatar{width:128px;height:128px;flex:0 0 128px;border-radius:50%;border:5px solid #1b151a;object-fit:cover;background:linear-gradient(135deg,#96334f,#351923);box-shadow:0 7px 22px rgba(0,0,0,.35)}
+        .avatar-fallback{display:grid;place-items:center;color:white;font-size:42px;font-weight:700}
+        .identity-text{padding-bottom:8px;min-width:0}
+        .username{font-size:25px;font-weight:700;letter-spacing:-.6px;overflow-wrap:anywhere}
+        .email{color:var(--muted);font-size:12px;margin-top:3px;overflow-wrap:anywhere}
+        .profile-actions{padding-bottom:8px;display:flex;gap:8px;flex-wrap:wrap}
+        .divider{border:0;border-top:1px solid var(--border);margin:23px 0}
+        .about-title{font-size:15px;font-weight:600;margin-bottom:9px}
+        .bio{color:#ddcfd4;font-size:13px;line-height:1.8;white-space:pre-wrap;overflow-wrap:anywhere}
+        .details{display:flex;flex-wrap:wrap;gap:10px 22px;margin-top:16px;color:var(--muted);font-size:12px}
+        .details strong{color:#f2dfe6;margin-right:5px}
+        .details a{color:#df8ca8;text-decoration:none;overflow-wrap:anywhere}
+        .joined{color:#927f87;font-size:11px;margin-top:17px}
+        .posts-heading{font-size:19px;letter-spacing:-.4px;margin:28px 0 15px}
+        .post-card{padding:20px 22px}
+        .post-meta{display:flex;align-items:center;gap:11px}
+        .post-mini-avatar{width:36px;height:36px;border-radius:50%;display:grid;place-items:center;background:linear-gradient(135deg,#96334f,#351923);border:1px solid rgba(220,139,165,.4);font-size:14px;font-weight:700}
+        .post-author{font-size:13px;font-weight:600}.post-date{font-size:10px;color:#a9959d;margin-top:2px}
+        .post-content{color:#eee1e5;font-size:13px;line-height:1.8;margin:16px 0;white-space:pre-wrap;overflow-wrap:anywhere}
+        .image-stage{position:relative;isolation:isolate;display:flex;justify-content:center;align-items:center;min-height:180px;max-height:500px;overflow:hidden;border:1px solid var(--border);border-radius:13px;background:#100d0f}
+        .image-stage:before{content:"";position:absolute;inset:-20px;z-index:-1;background-image:var(--image-bg);background-position:center;background-size:cover;filter:blur(22px) brightness(.48);transform:scale(1.08)}
+        .post-image{display:block;max-width:100%;max-height:480px;width:auto;height:auto;object-fit:contain}
+        .likes{color:#e49ab2;font-size:11px;margin-top:13px}
+        .empty{padding:28px;text-align:center;color:var(--muted);font-size:13px}
+        @media(max-width:650px){body{padding:20px 11px 35px}.topbar{align-items:flex-start}.brand{font-size:22px}.cover-wrap{height:175px}.profile-body{padding:0 17px 22px}.profile-top{align-items:flex-start;flex-direction:column;margin-top:-48px}.identity{align-items:flex-end;gap:12px}.avatar{width:100px;height:100px;flex-basis:100px;border-width:4px}.avatar-fallback{font-size:32px}.identity-text{padding-bottom:5px}.username{font-size:21px}.profile-actions{padding:0 0 0 112px;margin-top:-2px}.divider{margin:18px 0}.post-card{padding:16px}.posts-heading{font-size:18px}}
+        @media(max-width:390px){.identity{align-items:center}.avatar{width:82px;height:82px;flex-basis:82px}.profile-actions{padding-left:94px}.username{font-size:18px}}
     </style>
 </head>
-
 <body>
-
-<div class="container profile-container">
-
-    <div class="card mb-4">
-
-        <!-- Cover Photo -->
-        {% if profile.cover_photo %}
-            <img src="{{ profile.cover_photo.url }}"
-                 class="cover-photo"
-                 alt="Cover photo">
-        {% else %}
-            <div class="cover-photo"></div>
-        {% endif %}
-
-        <div class="p-4">
-
-            <div class="d-flex flex-wrap align-items-center justify-content-between">
-
-                <div class="d-flex align-items-center gap-3">
-
-                    <!-- Profile Picture -->
-                    {% if profile.profile_picture %}
-                        <img src="{{ profile.profile_picture.url }}"
-                             class="profile-picture"
-                             alt="Profile picture">
-                    {% else %}
-                        <div class="profile-picture d-flex align-items-center justify-content-center">
-                            <span class="text-muted">No Photo</span>
-                        </div>
-                    {% endif %}
-
-                    <div>
-                        <h3>{{ profile_user.username }}</h3>
-                        <p class="text-muted">{{ profile_user.email }}</p>
-                    </div>
-
-                </div>
-
-                {% if request.user == profile_user %}
-                    <a href="{% url 'edit_profile' %}"
-                       class="btn btn-primary">
-                        Edit Profile
-                    </a>
-                {% endif %}
-
-            </div>
-
-            <hr>
-
-            <h5>About</h5>
-
-            <p>
-                {% if profile.bio %}
-                    {{ profile.bio }}
-                {% else %}
-                    No bio added yet.
-                {% endif %}
-            </p>
-
-            {% if profile.location %}
-                <p><strong>Location:</strong> {{ profile.location }}</p>
-            {% endif %}
-
-            {% if profile.website %}
-                <p>
-                    <strong>Website:</strong>
-                    <a href="{{ profile.website }}">{{ profile.website }}</a>
-                </p>
-            {% endif %}
-
-            <p class="text-muted">
-                Joined: {{ profile.joined_date|date:"d M Y" }}
-            </p>
-
-        </div>
+<div class="container">
+    <div class="topbar">
+        <a href="{% url 'home' %}" class="brand">Bloom<span>Space</span> ✿</a>
+        <a href="{% url 'home' %}" class="btn secondary">← Home</a>
     </div>
 
-    <!-- User Posts -->
-    <h4 class="mb-3">Posts</h4>
-
-    {% for post in user_posts %}
-
-        <div class="card p-4 mb-3">
-
-            <h5>{{ post.author.username }}</h5>
-
-            <small class="text-muted">
-                {{ post.created_at|date:"d M Y, h:i A" }}
-            </small>
-
-            <p class="mt-3">{{ post.content }}</p>
-
-            {% if post.image %}
-                <img src="{{ post.image.url }}"
-                     class="img-fluid rounded"
-                     alt="Post image">
+    <section class="card">
+        <div class="cover-wrap">
+            {% if profile.cover_photo %}
+                <img src="{{ profile.cover_photo.url }}" class="cover" alt="Cover photo">
             {% endif %}
-
-            <p class="text-muted mt-3 mb-0">
-                {{ post.like_count }} Likes
-            </p>
-
         </div>
+        <div class="profile-body">
+            <div class="profile-top">
+                <div class="identity">
+                    {% if profile.profile_picture %}
+                        <img src="{{ profile.profile_picture.url }}" class="avatar" alt="Profile picture">
+                    {% else %}
+                        <div class="avatar avatar-fallback">{{ profile_user.username|first|upper }}</div>
+                    {% endif %}
+                    <div class="identity-text">
+                        <h1 class="username">{{ profile_user.username }}</h1>
+                        {% if profile_user.email %}<p class="email">{{ profile_user.email }}</p>{% endif %}
+                    </div>
+                </div>
+                {% if request.user == profile_user %}
+                    <div class="profile-actions">
+                        <a href="{% url 'edit_profile' %}" class="btn">✎ Edit Profile</a>
+                    </div>
+                {% endif %}
+            </div>
 
+            <hr class="divider">
+            <h2 class="about-title">About me</h2>
+            <p class="bio">{% if profile.bio %}{{ profile.bio }}{% else %}This space is waiting for a little introduction. Add a bio to tell your community about yourself.{% endif %}</p>
+
+            <div class="details">
+                {% if profile.location %}<span>⌖ <strong>Location</strong>{{ profile.location }}</span>{% endif %}
+                {% if profile.website %}<span>↗ <strong>Website</strong><a href="{{ profile.website }}" target="_blank" rel="noopener noreferrer">{{ profile.website }}</a></span>{% endif %}
+            </div>
+            <p class="joined">BloomSpace member since {{ profile.joined_date|date:"d M Y" }}</p>
+        </div>
+    </section>
+
+    <h2 class="posts-heading">Posts by {{ profile_user.username }} ✿</h2>
+    {% for post in user_posts %}
+        <article class="card post-card">
+            <div class="post-meta">
+                <div class="post-mini-avatar">{{ post.author.username|first|upper }}</div>
+                <div>
+                    <div class="post-author">{{ post.author.username }}</div>
+                    <div class="post-date">{{ post.created_at|date:"d M Y, h:i A" }}</div>
+                </div>
+            </div>
+            {% if post.content %}<p class="post-content">{{ post.content }}</p>{% endif %}
+            {% if post.image %}
+                <div class="image-stage" style="--image-bg:url('{{ post.image.url }}')">
+                    <img src="{{ post.image.url }}" class="post-image" alt="Post image">
+                </div>
+            {% endif %}
+            <p class="likes">♡ {{ post.like_count }} Likes</p>
+        </article>
     {% empty %}
-
-        <div class="card p-4">
-            No posts yet.
-        </div>
-
+        <div class="card empty">No posts yet. When {{ profile_user.username }} shares something, it will appear here.</div>
     {% endfor %}
-
-    <a href="{% url 'home' %}" class="btn btn-secondary mb-4">
-        Back to Home
-    </a>
-
 </div>
-
 </body>
 </html>

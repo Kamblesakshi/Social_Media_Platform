@@ -8,6 +8,7 @@ class Notification(models.Model):
     NOTIFICATION_TYPES = [
         ('like', 'Like'),
         ('comment', 'Comment'),
+        ('reply', 'Reply'),
         ('friend_request', 'Friend Request'),
         ('friend_accept', 'Friend Request Accepted'),
     ]

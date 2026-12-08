@@ -1,127 +1,421 @@
-
 <!DOCTYPE html>
 <html lang="en">
-
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
-    <title>Friend Requests</title>
-
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
-          rel="stylesheet">
-
+    <title>BloomSpace | Friend Requests</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
     <style>
+        :root {
+            --black: #0b090b;
+            --dark: #151014;
+            --card: #1b151a;
+            --card-soft: #21191f;
+            --burgundy: #7b2945;
+            --burgundy-light: #ad4968;
+            --pink: #e18aa5;
+            --white: #fff5f7;
+            --muted: #c0aeb5;
+            --border: #392630;
+            --success-bg: #20372d;
+            --success-text: #a9dfbd;
+            --danger-bg: #3b2029;
+            --danger-text: #efb0c0;
+        }
+
+        * { box-sizing: border-box; }
+
         body {
-            background-color: #f0f2f5;
+            margin: 0;
+            min-height: 100vh;
+            color: var(--white);
+            font-family: 'Poppins', sans-serif;
+            background:
+                radial-gradient(ellipse at 8% 15%, rgba(112, 34, 56, .20), transparent 35%),
+                radial-gradient(ellipse at 92% 55%, rgba(112, 34, 56, .10), transparent 32%),
+                var(--black);
         }
 
-        .container {
-            max-width: 850px;
-            margin-top: 40px;
+        a { text-decoration: none; }
+
+        .navbar {
+            background: rgba(21, 16, 20, .96);
+            border-bottom: 1px solid var(--border);
+            padding: 17px 0;
         }
 
-        .card {
-            border: none;
-            border-radius: 12px;
+        .nav-inner {
+            width: min(1120px, calc(100% - 40px));
+            margin: 0 auto;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 20px;
+        }
+
+        .brand {
+            color: var(--white);
+            font-size: 27px;
+            font-weight: 800;
+            letter-spacing: -1.2px;
+        }
+
+        .brand span { color: var(--pink); }
+        .brand:hover { color: var(--white); }
+
+        .home-link {
+            color: var(--pink);
+            border: 1px solid var(--border);
+            border-radius: 11px;
+            padding: 10px 16px;
+            font-size: 13px;
+            font-weight: 600;
+            transition: .2s ease;
+        }
+
+        .home-link:hover {
+            color: var(--white);
+            background: var(--burgundy);
+            border-color: var(--burgundy-light);
+        }
+
+        .page-container {
+            width: min(880px, calc(100% - 40px));
+            margin: 46px auto 70px;
+        }
+
+        .page-header { margin-bottom: 28px; }
+
+        .eyebrow {
+            color: var(--pink);
+            font-size: 11px;
+            font-weight: 700;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            margin-bottom: 9px;
+        }
+
+        .page-heading {
+            margin: 0;
+            font-size: clamp(25px, 4vw, 32px);
+            line-height: 1.25;
+            font-weight: 700;
+            letter-spacing: -.7px;
+        }
+
+        .page-subtitle {
+            color: var(--muted);
+            font-size: 13px;
+            line-height: 1.8;
+            margin: 10px 0 0;
+        }
+
+        .message-alert {
+            display: flex;
+            align-items: flex-start;
+            justify-content: space-between;
+            gap: 15px;
+            padding: 13px 16px;
+            margin: 0 0 13px;
+            color: #f0c3d0;
+            background: rgba(123, 41, 69, .20);
+            border: 1px solid rgba(173, 73, 104, .55);
+            border-radius: 11px;
+            font-size: 13px;
+        }
+
+        .message-alert button {
+            padding: 0;
+            color: var(--pink);
+            background: transparent;
+            border: 0;
+            font-size: 19px;
+            line-height: 1;
+            cursor: pointer;
+        }
+
+        .section-heading {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin: 27px 0 16px;
+            font-size: 18px;
+            font-weight: 600;
+        }
+
+        .section-icon { color: var(--pink); }
+
+        .request-card {
+            position: relative;
+            overflow: hidden;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 18px;
+            padding: 19px 21px;
+            margin-bottom: 13px;
+            background: linear-gradient(135deg, rgba(33, 25, 31, .98), rgba(27, 21, 26, .98));
+            border: 1px solid var(--border);
+            border-radius: 17px;
+            transition: transform .2s ease, border-color .2s ease, box-shadow .2s ease;
+        }
+
+        .request-card::before {
+            content: "";
+            position: absolute;
+            inset: 0 auto 0 0;
+            width: 3px;
+            background: linear-gradient(180deg, var(--burgundy-light), transparent);
+        }
+
+        .request-card:hover {
+            transform: translateY(-2px);
+            border-color: #754052;
+            box-shadow: 0 12px 30px rgba(0, 0, 0, .18);
+        }
+
+        .request-info {
+            min-width: 0;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .request-avatar {
+            width: 54px;
+            height: 54px;
+            min-width: 54px;
+            display: grid;
+            place-items: center;
+            border-radius: 50%;
+            color: #fff5f7;
+            background: linear-gradient(145deg, #a44766, #572035);
+            border: 2px solid #a4516e;
+            box-shadow: 0 0 0 4px rgba(164, 81, 110, .10);
+            font-size: 21px;
+            font-weight: 700;
+        }
+
+        .request-info h3 {
+            color: var(--white);
+            font-size: 15px;
+            font-weight: 600;
+            margin: 0 0 4px;
+            overflow-wrap: anywhere;
+        }
+
+        .request-info p {
+            color: var(--muted);
+            font-size: 12px;
+            margin: 0;
+            overflow-wrap: anywhere;
+        }
+
+        .actions {
+            display: flex;
+            align-items: center;
+            gap: 9px;
+            flex-shrink: 0;
+        }
+
+        .actions form { margin: 0; }
+
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 6px;
+            min-height: 39px;
+            padding: 9px 15px;
+            border-radius: 10px;
+            font-family: inherit;
+            font-size: 12px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: .2s ease;
+        }
+
+        .btn-accept {
+            color: #fff;
+            background: linear-gradient(135deg, var(--burgundy-light), var(--burgundy));
+            border: 1px solid #a34a67;
+        }
+
+        .btn-accept:hover {
+            color: #fff;
+            transform: translateY(-1px);
+            box-shadow: 0 7px 18px rgba(123, 41, 69, .25);
+        }
+
+        .btn-reject {
+            color: #e9aabd;
+            background: transparent;
+            border: 1px solid #754052;
+        }
+
+        .btn-reject:hover {
+            color: #fff;
+            background: var(--danger-bg);
+            border-color: #a34a67;
+        }
+
+        .pending-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 7px;
+            color: #e7b1c0;
+            background: #302329;
+            border: 1px solid #70404f;
+            padding: 7px 12px;
+            border-radius: 30px;
+            font-size: 11px;
+            font-weight: 600;
+        }
+
+        .empty-card {
+            text-align: center;
+            padding: 42px 22px;
+            margin-bottom: 10px;
+            background: linear-gradient(145deg, var(--card-soft), var(--card));
+            border: 1px solid var(--border);
+            border-radius: 17px;
+        }
+
+        .empty-icon {
+            width: 65px;
+            height: 65px;
+            display: grid;
+            place-items: center;
+            margin: 0 auto 16px;
+            color: var(--pink);
+            background: rgba(123, 41, 69, .22);
+            border: 1px solid rgba(173, 73, 104, .4);
+            border-radius: 50%;
+            font-size: 28px;
+        }
+
+        .empty-card h3 {
+            color: var(--white);
+            font-size: 17px;
+            font-weight: 600;
+            margin: 0 0 8px;
+        }
+
+        .empty-card p {
+            max-width: 450px;
+            color: var(--muted);
+            font-size: 12px;
+            line-height: 1.8;
+            margin: 0 auto;
+        }
+
+        .section-divider {
+            border: 0;
+            border-top: 1px solid var(--border);
+            margin: 37px 0 30px;
+        }
+
+        @media (max-width: 650px) {
+            .nav-inner { width: min(100% - 28px, 1120px); }
+            .brand { font-size: 23px; }
+            .home-link { padding: 9px 12px; font-size: 12px; }
+            .page-container { width: min(100% - 28px, 880px); margin: 32px auto 50px; }
+            .request-card { align-items: flex-start; flex-direction: column; padding: 17px; }
+            .actions { width: 100%; }
+            .actions form { flex: 1; }
+            .actions .btn { width: 100%; }
+            .request-avatar { width: 47px; height: 47px; min-width: 47px; font-size: 18px; }
+        }
+
+        @media (max-width: 390px) {
+            .actions { flex-direction: column; }
+            .actions form { width: 100%; }
         }
     </style>
 </head>
-
 <body>
 
-<div class="container">
-
-    <div class="d-flex justify-content-between align-items-center mb-4">
-        <h2>Friend Requests</h2>
-
-        <a href="{% url 'home' %}" class="btn btn-secondary">
-            Back to Home
-        </a>
-    </div>
-
-    {% for message in messages %}
-        <div class="alert alert-info">
-            {{ message }}
+    <nav class="navbar">
+        <div class="nav-inner">
+            <a href="{% url 'home' %}" class="brand">Bloom<span>Space</span> ✿</a>
+            <a href="{% url 'home' %}" class="home-link">← Back to Home</a>
         </div>
-    {% endfor %}
+    </nav>
 
-    <h4 class="mb-3">Received Requests</h4>
+    <main class="page-container">
+        <header class="page-header">
+            <div class="eyebrow">Stay connected</div>
+            <h1 class="page-heading">Friend Requests <span style="color: var(--pink);">♡</span></h1>
+            <p class="page-subtitle">Connect with people and grow your BloomSpace community.</p>
+        </header>
 
-    {% for friend_request in requests %}
-
-        <div class="card p-3 mb-3">
-
-            <div class="d-flex justify-content-between align-items-center">
-
-                <div>
-                    <h5>{{ friend_request.sender.username }}</h5>
-                    <small class="text-muted">
-                        {{ friend_request.sender.email }}
-                    </small>
-                </div>
-
-                <div class="d-flex gap-2">
-
-                    <form method="POST"
-                          action="{% url 'accept_friend_request' friend_request.id %}">
-                        {% csrf_token %}
-
-                        <button type="submit"
-                                class="btn btn-success btn-sm">
-                            Accept
-                        </button>
-                    </form>
-
-                    <form method="POST"
-                          action="{% url 'reject_friend_request' friend_request.id %}">
-                        {% csrf_token %}
-
-                        <button type="submit"
-                                class="btn btn-danger btn-sm">
-                            Reject
-                        </button>
-                    </form>
-
-                </div>
-
+        {% for message in messages %}
+            <div class="message-alert" role="alert">
+                <span>{{ message }}</span>
+                <button type="button" aria-label="Close" onclick="this.parentElement.remove()">×</button>
             </div>
+        {% endfor %}
 
-        </div>
+        <section aria-label="Received friend requests">
+            <h2 class="section-heading">Received Requests <span class="section-icon">💌</span></h2>
 
-    {% empty %}
+            {% for friend_request in requests %}
+                <article class="request-card">
+                    <div class="request-info">
+                        <div class="request-avatar">{{ friend_request.sender.username|first|upper }}</div>
+                        <div>
+                            <h3>{{ friend_request.sender.username }}</h3>
+                            <p>{{ friend_request.sender.email }}</p>
+                        </div>
+                    </div>
 
-        <div class="card p-4 text-center mb-4">
-            No incoming friend requests.
-        </div>
+                    <div class="actions">
+                        <form method="POST" action="{% url 'accept_friend_request' friend_request.id %}">
+                            {% csrf_token %}
+                            <button type="submit" class="btn btn-accept">✓ Accept</button>
+                        </form>
 
-    {% endfor %}
+                        <form method="POST" action="{% url 'reject_friend_request' friend_request.id %}">
+                            {% csrf_token %}
+                            <button type="submit" class="btn btn-reject">✕ Reject</button>
+                        </form>
+                    </div>
+                </article>
+            {% empty %}
+                <div class="empty-card">
+                    <div class="empty-icon">💌</div>
+                    <h3>No incoming friend requests</h3>
+                    <p>When someone sends you a friend request, it will appear here.</p>
+                </div>
+            {% endfor %}
+        </section>
 
-    <hr class="my-4">
+        <hr class="section-divider">
 
-    <h4 class="mb-3">Sent Requests</h4>
+        <section aria-label="Sent friend requests">
+            <h2 class="section-heading">Sent Requests <span class="section-icon">📤</span></h2>
 
-    {% for friend_request in sent_requests %}
+            {% for friend_request in sent_requests %}
+                <article class="request-card">
+                    <div class="request-info">
+                        <div class="request-avatar">{{ friend_request.receiver.username|first|upper }}</div>
+                        <div>
+                            <h3>{{ friend_request.receiver.username }}</h3>
+                            <p>Friend request sent</p>
+                        </div>
+                    </div>
 
-        <div class="card p-3 mb-3">
-
-            <h5>{{ friend_request.receiver.username }}</h5>
-
-            <span class="badge bg-warning text-dark">
-                Pending
-            </span>
-
-        </div>
-
-    {% empty %}
-
-        <div class="card p-4 text-center">
-            You haven't sent any friend requests.
-        </div>
-
-    {% endfor %}
-
-</div>
+                    <span class="pending-badge">⏳ Pending</span>
+                </article>
+            {% empty %}
+                <div class="empty-card">
+                    <div class="empty-icon">🌸</div>
+                    <h3>No sent requests</h3>
+                    <p>You haven't sent any friend requests yet. Find people to connect with on BloomSpace.</p>
+                </div>
+            {% endfor %}
+        </section>
+    </main>
 
 </body>
 </html>
